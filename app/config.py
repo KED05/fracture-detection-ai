@@ -15,3 +15,4 @@ def resolve_project_path(path_value: str) -> Path:
 
 
 MODEL_PATH = resolve_project_path(os.getenv("MODEL_PATH", "weight/yolov11m.pt"))
+MAX_IMAGE_EDGE = int(os.getenv("MAX_IMAGE_EDGE", "1600"))

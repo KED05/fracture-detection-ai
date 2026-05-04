@@ -9,4 +9,6 @@ services:
       - key: PORT
         value: 10000
       - key: MODEL_PATH
-        value: weight/yolov11m.pt
+        value: weight/yolo26n.pt
+      - key: MAX_IMAGE_EDGE
+        value: 1280

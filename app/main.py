@@ -8,7 +8,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from ultralytics import YOLO
 
-from app.config import MODEL_PATH, TEMPLATE_PATH
+from app.config import MAX_IMAGE_EDGE, MODEL_PATH, TEMPLATE_PATH
 
 
 app = FastAPI(title="Fracture Detection AI Server")
@@ -18,6 +18,18 @@ if not MODEL_PATH.exists():
     raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
 model = YOLO(str(MODEL_PATH))
 print(f"Server ready. Loaded model: {MODEL_PATH}")
+
+
+def resize_for_inference(img: np.ndarray) -> np.ndarray:
+    height, width = img.shape[:2]
+    longest_edge = max(height, width)
+    if longest_edge <= MAX_IMAGE_EDGE:
+        return img
+
+    scale = MAX_IMAGE_EDGE / float(longest_edge)
+    resized_width = max(1, int(width * scale))
+    resized_height = max(1, int(height * scale))
+    return cv2.resize(img, (resized_width, resized_height), interpolation=cv2.INTER_AREA)
 
 
 @app.get("/health")
@@ -44,7 +56,14 @@ async def predict_fracture(files: List[UploadFile] = File(...), conf: float = 0.
         if img is None:
             raise HTTPException(status_code=400, detail=f"Invalid image file: {file.filename}")
 
-        results = model.predict(img, conf=conf)
+        inference_img = resize_for_inference(img)
+        try:
+            results = model.predict(inference_img, conf=conf, verbose=False)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Inference failed for {file.filename}: {exc}",
+            ) from exc
         result = results[0]
         res_plotted = result.plot()
 
@@ -70,7 +89,7 @@ async def predict_fracture(files: List[UploadFile] = File(...), conf: float = 0.
         avg_conf = sum(confidences) / len(confidences) if confidences else 0.0
 
         _, encoded_img = cv2.imencode(".jpg", res_plotted)
-        _, original_img = cv2.imencode(".jpg", img)
+        _, original_img = cv2.imencode(".jpg", inference_img)
 
         results_list.append({
             "filename": file.filename,
