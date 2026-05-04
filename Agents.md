@@ -53,7 +53,6 @@ archive/
 |-- docs/
 |   |-- DEPLOY.md            # 部署說明
 |   `-- agent.md             # Agent 修改紀錄
-|-- downloaded_json/         # 每次辨識後輸出的 JSON 結果
 |-- scripts/
 |   `-- run-dev.ps1          # 本機開發啟動腳本
 |-- weight/
@@ -163,11 +162,7 @@ POST /predict
 JSON 結果檔名
 ```
 
-每次辨識結果也會儲存到：
-
-```text
-downloaded_json/
-```
+辨識結果 JSON 會直接回傳給前端下載，目前雲端版不在伺服器端永久保存 JSON。
 
 ## 本機啟動方式
 
@@ -218,7 +213,7 @@ runtime: docker
 region: singapore
 healthCheckPath: /health
 MODEL_PATH=weight/yolov11m.pt
-OUTPUT_DIR=/data/downloaded_json
+plan=free
 ```
 
 ## 已完成的整理事項

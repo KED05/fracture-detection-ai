@@ -21,6 +21,8 @@
 11. 新增 `requirements.txt`，列出 FastAPI、Uvicorn、Ultralytics、OpenCV、NumPy 等依賴。
 12. 調整 NumPy 版本限制，避免 Python 3.14 因 `numpy==2.1.1` 沒有合適 wheel 而嘗試本機編譯失敗。
 13. 新增 `README.md` 與 `Agents.md`，讓專案結構與維護資訊更清楚。
+14. 將雲端部署改成 `plan: free`，並移除 persistent disk。
+15. 雲端版不再永久保存 JSON，辨識結果只回傳給前端下載。
 
 ## 目前入口
 
@@ -75,4 +77,3 @@ weight/yolov11m.pt
 ## 維護提醒
 
 此系統涉及醫療影像辨識，後續維護時請避免將 AI 結果包裝成確定診斷。若未來要公開部署或實際應用，應補上資料隱私、存取權限、模型版本紀錄與人工覆核流程。
-

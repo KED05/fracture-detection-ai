@@ -1,7 +1,6 @@
 from datetime import datetime
 from typing import List
 import base64
-import json
 
 import cv2
 import numpy as np
@@ -9,7 +8,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from ultralytics import YOLO
 
-from app.config import MODEL_PATH, OUTPUT_DIR, TEMPLATE_PATH
+from app.config import MODEL_PATH, TEMPLATE_PATH
 
 
 app = FastAPI(title="Fracture Detection AI Server")
@@ -96,14 +95,11 @@ async def predict_fracture(files: List[UploadFile] = File(...), conf: float = 0.
         "results": results_list,
     }
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     json_filename = f"{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.json"
-    json_path = OUTPUT_DIR / json_filename
-    json_path.write_text(json.dumps(json_data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     return JSONResponse({
         "json_filename": json_filename,
-        "json_path": str(json_path),
+        "json_path": None,
         "json_data": json_data,
         "summary": {
             "total_files": len(files),

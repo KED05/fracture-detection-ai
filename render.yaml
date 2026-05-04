@@ -3,16 +3,10 @@ services:
     name: fracture-detection-ai
     runtime: docker
     region: singapore
-    plan: starter
+    plan: free
     healthCheckPath: /health
-    disk:
-      name: prediction-results
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: PORT
         value: 10000
       - key: MODEL_PATH
         value: weight/yolov11m.pt
-      - key: OUTPUT_DIR
-        value: /data/downloaded_json

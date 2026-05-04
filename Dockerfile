@@ -2,8 +2,7 @@ FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    MODEL_PATH=weight/yolov11m.pt \
-    OUTPUT_DIR=downloaded_json
+    MODEL_PATH=weight/yolov11m.pt
 
 WORKDIR /app
 

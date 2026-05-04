@@ -1,14 +1,15 @@
 # 網路上線指南
 
-本文件說明如何把此醫療影像辨識系統部署到網路上，讓它可以像本地端一樣使用：
+本文件說明如何把此醫療影像辨識系統部署到網路上，讓它可以像本地端一樣使用主要功能：
 
 ```text
 上傳 X 光影像
 執行 YOLO 骨折辨識
 顯示原圖與辨識結果圖
-產生 JSON 結果
-保留模型與輸出資料
+產生 JSON 結果給前端下載
 ```
+
+目前雲端版不會在伺服器端永久保存 JSON 結果，因此不需要 Render persistent disk，也比較不會因為磁碟資源要求輸入卡號。
 
 ## 建議平台
 
@@ -25,8 +26,8 @@ Render Web Service + Docker
 1. 可以直接建置 `Dockerfile`。
 2. 會提供公開網址，例如 `https://your-service.onrender.com`。
 3. 可設定 `MODEL_PATH`。
-4. 可掛 persistent disk 保存 `downloaded_json` 結果。
-5. 可用 `/health` 做健康檢查。
+4. 可用 `/health` 做健康檢查。
+5. 不需要伺服器端保存 JSON 時，可以先用 free plan 測試。
 
 ## 目前已準備好的部署檔案
 
@@ -50,19 +51,13 @@ services:
     name: fracture-detection-ai
     runtime: docker
     region: singapore
-    plan: starter
+    plan: free
     healthCheckPath: /health
-    disk:
-      name: prediction-results
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: PORT
         value: 10000
       - key: MODEL_PATH
         value: weight/yolov11m.pt
-      - key: OUTPUT_DIR
-        value: /data/downloaded_json
 ```
 
 這代表：
@@ -70,45 +65,31 @@ services:
 1. 服務會部署在新加坡區域，對台灣較近。
 2. 使用 Docker 建置。
 3. 使用 `weight/yolov11m.pt` 作為預設模型。
-4. 辨識結果 JSON 會寫入 `/data/downloaded_json`。
-5. `/data` 是 Render persistent disk，重啟後資料仍可保留。
+4. 辨識 JSON 只回傳給前端，不在伺服器端永久保存。
+5. 使用 free plan 測試，不設定 persistent disk。
 
 ## 上線流程
 
-### 1. 建立 GitHub repository
+### 1. 推送專案到 GitHub
 
-在 GitHub 建立一個新的 repository，例如：
+目前 repository：
 
 ```text
-fracture-detection-ai
+https://github.com/KED05/fracture-detection-ai
 ```
 
-### 2. 推送專案到 GitHub
-
-在專案根目錄執行：
-
-```powershell
-git init
-git add .
-git commit -m "Prepare fracture detection AI for deployment"
-git branch -M main
-git remote add origin https://github.com/你的帳號/fracture-detection-ai.git
-git push -u origin main
-```
-
-注意：如果你的電腦還沒有安裝 Git，需要先安裝 Git for Windows。
-
-### 3. 到 Render 建立 Blueprint
+### 2. 到 Render 建立 Blueprint
 
 1. 登入 Render。
 2. 選擇 `New`。
 3. 選擇 `Blueprint`。
 4. 連接 GitHub repository。
-5. 選擇剛剛的專案。
-6. Render 會讀取根目錄的 `render.yaml`。
-7. 確認設定後建立服務。
+5. 選擇 `KED05/fracture-detection-ai`。
+6. Branch 選 `main`。
+7. Blueprint path 使用預設 `render.yaml`。
+8. 確認設定後建立服務。
 
-### 4. 等待 Build 與 Deploy
+### 3. 等待 Build 與 Deploy
 
 Render 會：
 
@@ -121,7 +102,7 @@ Render 會：
 uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
-### 5. 測試公開網址
+### 4. 測試公開網址
 
 部署完成後，Render 會提供公開網址，例如：
 
@@ -153,6 +134,14 @@ https://fracture-detection-ai.onrender.com
 ```
 
 即可像本地端一樣上傳 X 光影像並執行辨識。
+
+## 重要限制
+
+使用 free plan 時請注意：
+
+1. Render 免費服務可能會休眠，第一次開啟可能需要等待啟動。
+2. YOLO 模型推論需要記憶體與 CPU，若 free plan 資源不足，可能需要升級方案。
+3. 雲端版目前不會永久保存 JSON 結果；JSON 只會回傳給前端下載。
 
 ## 醫療系統注意事項
 

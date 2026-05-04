@@ -14,7 +14,6 @@ archive/
 |-- docs/
 |   |-- DEPLOY.md            # Deployment guide
 |   `-- agent.md             # Change log from Codex
-|-- downloaded_json/         # Prediction JSON output
 |-- scripts/
 |   `-- run-dev.ps1          # Local development launcher
 |-- weight/
