@@ -8,7 +8,6 @@
         :root {
             --bg: #f3f7fb;
             --surface: #ffffff;
-            --surface-2: #e8f0ff;
             --primary: #1b4f9c;
             --primary-soft: #3b82f6;
             --text: #0f172a;
@@ -20,13 +19,13 @@
         body {
             margin: 0;
             min-height: 100vh;
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: "Noto Sans TC", "Segoe UI", sans-serif;
             background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 35%),
                         linear-gradient(180deg, #eef4fb 0%, #f8fbff 100%);
             color: var(--text);
         }
         body::before {
-            content: '';
+            content: "";
             position: fixed;
             inset: 0;
             background: linear-gradient(135deg, rgba(255,255,255,0.45), transparent 40%);
@@ -37,19 +36,22 @@
             margin: 0 auto;
             padding: 32px 0 60px;
         }
+        .hero,
+        .upload-panel,
+        .result-panel {
+            background: rgba(255,255,255,0.92);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+        }
         .hero {
             display: grid;
             gap: 18px;
             padding: 28px 32px;
-            border-radius: 28px;
-            background: rgba(255,255,255,0.92);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
         }
         .hero h1 {
             margin: 0;
             font-size: clamp(2rem, 3vw, 3rem);
-            letter-spacing: -0.04em;
         }
         .hero p {
             margin: 0;
@@ -57,7 +59,7 @@
             color: var(--muted);
             line-height: 1.8;
         }
-        .hero .badge {
+        .badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -75,13 +77,12 @@
         }
         .upload-panel,
         .result-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            box-shadow: var(--shadow);
             padding: 28px;
         }
-        .upload-panel { display: grid; gap: 20px; }
+        .upload-panel {
+            display: grid;
+            gap: 20px;
+        }
         .drag-area {
             position: relative;
             min-height: 240px;
@@ -106,7 +107,12 @@
         }
         .drag-area h2 { margin: 0 0 10px; font-size: 1.2rem; }
         .drag-area span { display: block; color: var(--muted); line-height: 1.7; }
-        .button-row { display: flex; gap: 14px; flex-wrap: wrap; }
+        .button-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
         button {
             display: inline-flex;
             align-items: center;
@@ -133,12 +139,19 @@
             color: #4338ca;
             font-size: 0.95rem;
         }
-        .threshold-panel {
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            align-items: end;
+        }
+        .threshold-panel,
+        .model-panel {
             display: grid;
             gap: 8px;
-            padding: 10px 0 0;
         }
-        .threshold-panel label {
+        .threshold-panel label,
+        .model-panel label {
             font-size: 0.95rem;
             color: var(--text);
         }
@@ -160,6 +173,15 @@
             border: 3px solid #2563eb;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24);
+        }
+        .model-panel select {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.96rem;
+            color: var(--text);
+            background: #fff;
         }
         .preview-container {
             display: flex;
@@ -233,7 +255,10 @@
             width: 100%;
             display: block;
         }
-        .image-frame.placeholder { color: #cbd5e1; font-size: 0.98rem; }
+        .image-frame.placeholder {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
         .status-panel {
             display: flex;
             flex-wrap: wrap;
@@ -242,7 +267,11 @@
             justify-content: space-between;
             margin-top: 8px;
         }
-        .status-text { font-size: 1rem; font-weight: 700; color: var(--primary); }
+        .status-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
         .badge-small {
             display: inline-flex;
             align-items: center;
@@ -253,16 +282,34 @@
             color: #0c4a6e;
             font-size: 0.96rem;
         }
-        .metrics { margin-top: 18px; display: grid; gap: 12px; }
+        .metrics {
+            margin-top: 18px;
+            display: grid;
+            gap: 12px;
+        }
         .metric-card {
             padding: 18px 20px;
             border-radius: 18px;
             background: #f8fafc;
             border: 1px solid rgba(15, 23, 42, 0.06);
         }
-        .metric-card span { display: block; color: var(--muted); font-size: 0.93rem; margin-bottom: 6px; }
-        .metric-card strong { display: block; font-size: 1.2rem; margin-top: 2px; color: var(--text); }
-        .detect-list { margin-top: 18px; display: grid; gap: 10px; }
+        .metric-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.93rem;
+            margin-bottom: 6px;
+        }
+        .metric-card strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 2px;
+            color: var(--text);
+        }
+        .detect-list {
+            margin-top: 18px;
+            display: grid;
+            gap: 10px;
+        }
         .detect-item {
             display: grid;
             grid-template-columns: 1fr auto;
@@ -290,10 +337,15 @@
             animation: spin 1s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .caption { color: var(--muted); font-size: 0.96rem; margin-top: 8px; }
+        .caption {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-top: 8px;
+        }
         @media (max-width: 900px) {
             .panels { grid-template-columns: 1fr; }
             .page { width: min(100%, calc(100% - 24px)); }
+            .control-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -302,8 +354,8 @@
         <section class="hero">
             <div>
                 <span class="badge">骨折辨識</span>
-                <h1>基於Yolov11手腕醫療影像辨識</h1>
-                <p>拖曳或選擇 X 光照片上傳，系統會分析並顯示原始影像與辨識之結果，並提供檢測數量與置信度資料。</p>
+                <h1>手腕醫療影像辨識系統</h1>
+                <p>拖曳或選擇 X 光影像後，系統會以你選擇的模型進行骨折辨識，並回傳偵測數量、信心分數、標註結果與 JSON 報告。</p>
             </div>
         </section>
 
@@ -312,7 +364,7 @@
                 <div class="drag-area" id="drop-area">
                     <div>
                         <h2>拖曳多張圖片到此處</h2>
-                        <span>或點擊以選擇多張 X 光影像（JPG / PNG）</span>
+                        <span>或點擊選擇多張 X 光影像（JPG / PNG）</span>
                     </div>
                     <input type="file" id="file-input" accept="image/*" multiple />
                 </div>
@@ -321,12 +373,18 @@
                     <button id="download-btn" type="button" style="display:none;">下載 JSON 結果</button>
                     <span class="info-pill">支援 5MB 內檔案</span>
                 </div>
-                <div class="threshold-panel">
-                    <label for="conf-input">信心門檻: <strong id="threshold-text">25%</strong></label>
-                    <input id="conf-input" type="range" min="5" max="80" step="5" value="25" />
+                <div class="control-grid">
+                    <div class="threshold-panel">
+                        <label for="conf-input">信心門檻: <strong id="threshold-text">25%</strong></label>
+                        <input id="conf-input" type="range" min="5" max="80" step="5" value="25" />
+                    </div>
+                    <div class="model-panel">
+                        <label for="model-select">使用模型</label>
+                        <select id="model-select"></select>
+                    </div>
                 </div>
                 <div class="preview-container" id="preview-container"></div>
-                <p class="caption">若想看更多分析細節，系統會顯示每個偵測結果的置信度分數。</p>
+                <p class="caption">模型清單會從後端自動讀取，因此只要將新的 `.pt` 檔放進 `weight/`，前端就會顯示新模型。</p>
             </section>
 
             <section class="result-panel">
@@ -340,7 +398,7 @@
                     </div>
                     <div class="metrics" id="metrics">
                         <div class="metric-card">
-                            <span>偵測數量</span>
+                            <span>檢測數量</span>
                             <strong id="count-value">0</strong>
                         </div>
                         <div class="metric-card">
@@ -367,11 +425,11 @@
                 </div>
             </article>
             <article class="card">
-                <div class="card-header"><h2>偵測結果</h2></div>
+                <div class="card-header"><h2>檢測結果</h2></div>
                 <div class="card-body">
                     <div class="image-frame" id="result-frame">
                         <span class="image-frame placeholder">尚未產生結果</span>
-                        <img id="result-image" alt="偵測結果" style="display:none;" />
+                        <img id="result-image" alt="檢測結果" style="display:none;" />
                         <div class="spinner-overlay" id="spinner-overlay"><div class="spinner"></div></div>
                     </div>
                     <div class="detect-list" id="detect-list"></div>
@@ -381,89 +439,113 @@
     </div>
 
     <script>
-        const dropArea = document.getElementById('drop-area');
-        const fileInput = document.getElementById('file-input');
-        const uploadBtn = document.getElementById('upload-btn');
-        const statusText = document.getElementById('status-text');
-        const summaryBadge = document.getElementById('summary-badge');
-        const countValue = document.getElementById('count-value');
-        const bestConf = document.getElementById('best-conf');
-        const avgConf = document.getElementById('avg-conf');
-        const thresholdInput = document.getElementById('conf-input');
-        const thresholdText = document.getElementById('threshold-text');
-        const originalImage = document.getElementById('original-image');
-        const resultImage = document.getElementById('result-image');
-        const originalFrame = document.getElementById('original-frame');
-        const resultFrame = document.getElementById('result-frame');
-        const spinnerOverlay = document.getElementById('spinner-overlay');
-        const detectList = document.getElementById('detect-list');
-        const previewContainer = document.getElementById('preview-container');
-        const downloadBtn = document.getElementById('download-btn');
+        const dropArea = document.getElementById("drop-area");
+        const fileInput = document.getElementById("file-input");
+        const uploadBtn = document.getElementById("upload-btn");
+        const downloadBtn = document.getElementById("download-btn");
+        const modelSelect = document.getElementById("model-select");
+        const statusText = document.getElementById("status-text");
+        const summaryBadge = document.getElementById("summary-badge");
+        const countValue = document.getElementById("count-value");
+        const bestConf = document.getElementById("best-conf");
+        const avgConf = document.getElementById("avg-conf");
+        const thresholdInput = document.getElementById("conf-input");
+        const thresholdText = document.getElementById("threshold-text");
+        const originalImage = document.getElementById("original-image");
+        const resultImage = document.getElementById("result-image");
+        const originalFrame = document.getElementById("original-frame");
+        const resultFrame = document.getElementById("result-frame");
+        const spinnerOverlay = document.getElementById("spinner-overlay");
+        const detectList = document.getElementById("detect-list");
+        const previewContainer = document.getElementById("preview-container");
+
+        let currentResults = [];
 
         const preventDefaults = (event) => {
             event.preventDefault();
             event.stopPropagation();
         };
 
-        const highlight = () => dropArea.classList.add('dragover');
-        const unhighlight = () => dropArea.classList.remove('dragover');
+        const highlight = () => dropArea.classList.add("dragover");
+        const unhighlight = () => dropArea.classList.remove("dragover");
 
-        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
             dropArea.addEventListener(eventName, preventDefaults, false);
         });
 
-        ['dragenter', 'dragover'].forEach(eventName => {
+        ["dragenter", "dragover"].forEach((eventName) => {
             dropArea.addEventListener(eventName, highlight, false);
         });
-        ['dragleave', 'drop'].forEach(eventName => {
+
+        ["dragleave", "drop"].forEach((eventName) => {
             dropArea.addEventListener(eventName, unhighlight, false);
         });
 
-        dropArea.addEventListener('drop', (event) => {
+        dropArea.addEventListener("drop", (event) => {
             if (event.dataTransfer.files && event.dataTransfer.files.length > 0) {
                 const dt = new DataTransfer();
-                Array.from(event.dataTransfer.files).forEach(file => dt.items.add(file));
+                Array.from(event.dataTransfer.files).forEach((file) => dt.items.add(file));
                 fileInput.files = dt.files;
                 loadPreviews(Array.from(dt.files));
             }
         });
 
-        dropArea.addEventListener('click', (event) => {
+        dropArea.addEventListener("click", (event) => {
             if (event.target !== fileInput) {
                 fileInput.click();
             }
         });
-        fileInput.addEventListener('click', (event) => {
+
+        fileInput.addEventListener("click", (event) => {
             event.stopPropagation();
         });
-        fileInput.addEventListener('change', () => {
+
+        fileInput.addEventListener("change", () => {
             if (fileInput.files.length > 0) {
                 loadPreviews(Array.from(fileInput.files));
             }
         });
 
-        uploadBtn.addEventListener('click', () => {
+        thresholdInput.addEventListener("input", () => {
+            thresholdText.textContent = `${thresholdInput.value}%`;
+        });
+
+        uploadBtn.addEventListener("click", () => {
             if (!fileInput.files.length) {
-                statusText.textContent = '請先選擇或拖曳一張 X 光片。';
-                summaryBadge.textContent = '待上傳';
+                statusText.textContent = "請先選擇或拖曳一張 X 光片。";
+                summaryBadge.textContent = "待上傳";
                 return;
             }
             submitImages(Array.from(fileInput.files));
         });
 
-        thresholdInput.addEventListener('input', () => {
-            thresholdText.textContent = `${thresholdInput.value}%`;
-        });
+        async function loadModels() {
+            try {
+                const response = await fetch("/models");
+                if (!response.ok) {
+                    throw new Error("無法取得模型清單");
+                }
 
-        let currentResults = [];
-        let selectedResultIndex = 0;
+                const payload = await response.json();
+                modelSelect.innerHTML = payload.models.map((model) => `
+                    <option value="${model.name}" ${model.name === payload.current_model ? "selected" : ""}>
+                        ${model.name} (${model.size_mb} MB)
+                    </option>
+                `).join("");
+            } catch (error) {
+                modelSelect.innerHTML = '<option value="">模型載入失敗</option>';
+                modelSelect.disabled = true;
+                statusText.textContent = "模型清單載入失敗";
+                summaryBadge.textContent = "錯誤";
+            }
+        }
 
-        const loadPreviews = (files) => {
-            previewContainer.innerHTML = '';
-            files.forEach((file, index) => {
+        function loadPreviews(files) {
+            previewContainer.innerHTML = "";
+            files.forEach((file) => {
                 const url = URL.createObjectURL(file);
-                const previewItem = document.createElement('div');
-                previewItem.className = 'preview-item';
+                const previewItem = document.createElement("div");
+                previewItem.className = "preview-item";
                 previewItem.innerHTML = `
                     <img src="${url}" alt="${file.name}" />
                     <span>${file.name}</span>
@@ -471,127 +553,130 @@
                 previewContainer.appendChild(previewItem);
             });
             statusText.textContent = `已選擇 ${files.length} 張檔案，準備上傳`;
-            summaryBadge.textContent = '準備中';
-        };
+            summaryBadge.textContent = "準備中";
+        }
 
-        const buildResultPreviewList = (results) => {
-            previewContainer.innerHTML = '';
+        function buildResultPreviewList(results) {
+            previewContainer.innerHTML = "";
             results.forEach((res, index) => {
-                const previewItem = document.createElement('div');
-                previewItem.className = 'preview-item';
+                const previewItem = document.createElement("div");
+                previewItem.className = "preview-item";
                 previewItem.innerHTML = `
                     <img src="data:image/jpeg;base64,${res.original}" alt="${res.filename}" />
                     <span>${res.filename}</span>
                 `;
-                previewItem.addEventListener('click', () => {
-                    showResultItem(index);
-                });
+                previewItem.addEventListener("click", () => showResultItem(index));
                 previewContainer.appendChild(previewItem);
             });
             if (results.length > 0) {
                 showResultItem(0);
             }
-        };
+        }
 
-        const showResultItem = (index) => {
-            selectedResultIndex = index;
+        function showResultItem(index) {
             const result = currentResults[index];
             if (!result) return;
 
-            originalImage.src = 'data:image/jpeg;base64,' + result.original;
-            originalImage.style.display = 'block';
-            resultImage.src = 'data:image/jpeg;base64,' + result.image;
-            resultImage.style.display = 'block';
+            originalImage.src = `data:image/jpeg;base64,${result.original}`;
+            originalImage.style.display = "block";
+            resultImage.src = `data:image/jpeg;base64,${result.image}`;
+            resultImage.style.display = "block";
             countValue.textContent = result.count;
             bestConf.textContent = `${(result.best_conf * 100).toFixed(1)} %`;
             avgConf.textContent = `${(result.avg_conf * 100).toFixed(1)} %`;
-            statusText.textContent = `檢視：${result.filename}，偵測 ${result.count} 個骨折`;
+            statusText.textContent = `檢視：${result.filename}，檢測 ${result.count} 個骨折`;
+
             detectList.innerHTML = result.detections.length > 0
                 ? result.detections.map((det, detIndex) => `
-                    <div class='detect-item'>
+                    <div class="detect-item">
                         <div>
                             <strong>偵測 ${detIndex + 1}</strong>
-                            <small>位置: ${det.xyxy.map(v => v.toFixed(0)).join(', ')} / 置信度: ${(det.conf * 100).toFixed(1)}%</small>
+                            <small>位置: ${det.xyxy.map((v) => v.toFixed(0)).join(", ")} / 信心度: ${(det.conf * 100).toFixed(1)}%</small>
                         </div>
                     </div>
-                `).join('')
-                : `<div class='detect-item'><div><strong>未偵測到骨折</strong><small>請嘗試調整信心門檻或更換影像。</small></div></div>`;
+                `).join("")
+                : '<div class="detect-item"><div><strong>未偵測到骨折</strong><small>請嘗試調整信心門檻或更換影像。</small></div></div>';
 
-            previewContainer.querySelectorAll('.preview-item').forEach((item, idx) => {
-                item.classList.toggle('active', idx === index);
+            previewContainer.querySelectorAll(".preview-item").forEach((item, idx) => {
+                item.classList.toggle("active", idx === index);
             });
-        };
+        }
 
-        const submitImages = async (files) => {
-            console.log('Files selected:', files);
+        async function submitImages(files) {
             const formData = new FormData();
-            files.forEach(file => formData.append('files', file));
-            formData.append('conf', (thresholdInput.value / 100).toFixed(2));
-            console.log('FormData files:', formData.getAll('files'));
-            console.log('FormData conf:', formData.get('conf'));
-            statusText.textContent = '正在推理中，請稍候...';
-            summaryBadge.textContent = '推理中';
-            spinnerOverlay.classList.add('active');
-            detectList.innerHTML = '';
-            countValue.textContent = '...';
-            bestConf.textContent = '...';
-            originalFrame.querySelector('.placeholder')?.remove();
-            resultFrame.querySelector('.placeholder')?.remove();
+            files.forEach((file) => formData.append("files", file));
+            formData.append("conf", (thresholdInput.value / 100).toFixed(2));
+            formData.append("model_name", modelSelect.value);
+
+            statusText.textContent = "正在推理中，請稍候...";
+            summaryBadge.textContent = "推理中";
+            spinnerOverlay.classList.add("active");
+            detectList.innerHTML = "";
+            countValue.textContent = "...";
+            bestConf.textContent = "...";
+            avgConf.textContent = "...";
+            originalFrame.querySelector(".placeholder")?.remove();
+            resultFrame.querySelector(".placeholder")?.remove();
 
             try {
-                const response = await fetch('/predict', {
-                    method: 'POST',
+                const response = await fetch("/predict", {
+                    method: "POST",
                     body: formData,
                 });
+
                 if (!response.ok) {
-                    throw new Error('伺服器錯誤');
+                    const errorResult = await response.json().catch(() => null);
+                    throw new Error(errorResult?.detail || "伺服器錯誤");
                 }
-                    const result = await response.json();
+
+                const result = await response.json();
                 displayResults(result);
-                downloadBtn.style.display = 'block';
+                downloadBtn.style.display = "block";
                 downloadBtn.onclick = () => downloadJSON(result.json_data);
             } catch (error) {
-                statusText.textContent = '辨識失敗，請稍後再試。';
-                summaryBadge.textContent = '錯誤';
-                countValue.textContent = '0';
-                bestConf.textContent = '-';
-                detectList.innerHTML = `<div class='detect-item'><div><strong>伺服器發生錯誤</strong><small>${error.message}</small></div></div>`;
-                console.error(error);
+                statusText.textContent = "辨識失敗，請稍後再試。";
+                summaryBadge.textContent = "錯誤";
+                countValue.textContent = "0";
+                bestConf.textContent = "-";
+                avgConf.textContent = "-";
+                detectList.innerHTML = `<div class="detect-item"><div><strong>伺服器發生錯誤</strong><small>${error.message}</small></div></div>`;
             } finally {
-                spinnerOverlay.classList.remove('active');
+                spinnerOverlay.classList.remove("active");
             }
-        };
+        }
 
-        const displayResults = (result) => {
+        function displayResults(result) {
             const { json_data } = result;
             currentResults = json_data.results;
-            statusText.textContent = `處理完成，共 ${json_data.total_files} 張圖片，總共偵測到 ${json_data.total_detections} 個骨折`;
-            summaryBadge.textContent = '完成';
+            statusText.textContent = `處理完成，使用 ${json_data.model_name}，共 ${json_data.total_files} 張圖片，總共偵測到 ${json_data.total_detections} 個骨折`;
+            summaryBadge.textContent = "完成";
             thresholdText.textContent = `${Math.round(json_data.threshold * 100)}%`;
 
             if (json_data.results.length > 0) {
                 buildResultPreviewList(json_data.results);
-                const totalBestConf = Math.max(...json_data.results.map(r => r.best_conf));
+                const totalBestConf = Math.max(...json_data.results.map((r) => r.best_conf));
                 const totalAvgConf = json_data.results.reduce((sum, r) => sum + r.avg_conf, 0) / json_data.results.length;
                 bestConf.textContent = `${(totalBestConf * 100).toFixed(1)} %`;
                 avgConf.textContent = `${(totalAvgConf * 100).toFixed(1)} %`;
             } else {
-                detectList.innerHTML = `<div class='detect-item'><div><strong>未收到結果</strong><small>請重新上傳圖片。</small></div></div>`;
-                countValue.textContent = '0';
-                bestConf.textContent = '-';
-                avgConf.textContent = '-';
+                detectList.innerHTML = '<div class="detect-item"><div><strong>未收到結果</strong><small>請重新上傳圖片。</small></div></div>';
+                countValue.textContent = "0";
+                bestConf.textContent = "-";
+                avgConf.textContent = "-";
             }
-        };
+        }
 
-        const downloadJSON = (jsonData) => {
+        function downloadJSON(jsonData) {
             const dataStr = JSON.stringify(jsonData, null, 2);
-            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-            const exportFileDefaultName = `fracture_detection_${new Date().toISOString().slice(0,10)}.json`;
-            const linkElement = document.createElement('a');
-            linkElement.setAttribute('href', dataUri);
-            linkElement.setAttribute('download', exportFileDefaultName);
+            const dataUri = `data:application/json;charset=utf-8,${encodeURIComponent(dataStr)}`;
+            const exportFileDefaultName = `fracture_detection_${new Date().toISOString().slice(0, 10)}.json`;
+            const linkElement = document.createElement("a");
+            linkElement.setAttribute("href", dataUri);
+            linkElement.setAttribute("download", exportFileDefaultName);
             linkElement.click();
-        };
+        }
+
+        loadModels();
     </script>
 </body>
 </html>
