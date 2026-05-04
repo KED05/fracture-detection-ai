@@ -529,7 +529,7 @@
                 const payload = await response.json();
                 modelSelect.innerHTML = payload.models.map((model) => `
                     <option value="${model.name}" ${model.name === payload.current_model ? "selected" : ""}>
-                        ${model.name} (${model.size_mb} MB)
+                        ${model.name} (${model.size_mb} MB / ${model.fingerprint})
                     </option>
                 `).join("");
             } catch (error) {
@@ -591,7 +591,7 @@
                     <div class="detect-item">
                         <div>
                             <strong>偵測 ${detIndex + 1}</strong>
-                            <small>位置: ${det.xyxy.map((v) => v.toFixed(0)).join(", ")} / 信心度: ${(det.conf * 100).toFixed(1)}%</small>
+                            <small>類別: ${det.class_name ?? det.class} / 位置: ${det.xyxy.map((v) => v.toFixed(0)).join(", ")} / 信心度: ${(det.conf * 100).toFixed(1)}%</small>
                         </div>
                     </div>
                 `).join("")
@@ -648,7 +648,7 @@
         function displayResults(result) {
             const { json_data } = result;
             currentResults = json_data.results;
-            statusText.textContent = `處理完成，使用 ${json_data.model_name}，共 ${json_data.total_files} 張圖片，總共偵測到 ${json_data.total_detections} 個骨折`;
+            statusText.textContent = `處理完成，使用 ${json_data.model_name} (${json_data.model_fingerprint})，共 ${json_data.total_files} 張圖片，總共偵測到 ${json_data.total_detections} 個骨折`;
             summaryBadge.textContent = "完成";
             thresholdText.textContent = `${Math.round(json_data.threshold * 100)}%`;
 

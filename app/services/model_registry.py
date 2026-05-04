@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import hashlib
 from pathlib import Path
 
 from fastapi import HTTPException
@@ -12,6 +13,7 @@ class ModelInfo:
     name: str
     path: Path
     size_mb: float
+    fingerprint: str
 
 
 class ModelRegistry:
@@ -28,6 +30,7 @@ class ModelRegistry:
                 name=path.name,
                 path=path,
                 size_mb=round(path.stat().st_size / (1024 * 1024), 2),
+                fingerprint=self._file_fingerprint(path),
             )
         if not model_infos:
             raise FileNotFoundError(f"No model files found in: {self.settings.weight_dir}")
@@ -42,6 +45,13 @@ class ModelRegistry:
         model_info = self._model_infos[model_name]
         return YOLO(str(model_info.path))
 
+    def _file_fingerprint(self, path: Path) -> str:
+        digest = hashlib.sha256()
+        with path.open("rb") as file:
+            for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest()[:12]
+
     def list_models(self) -> list[ModelInfo]:
         return list(self._model_infos.values())
 
@@ -50,6 +60,12 @@ class ModelRegistry:
 
     def current_model_path(self) -> Path:
         return self._model_infos[self._current_model_name].path
+
+    def current_model_info(self) -> ModelInfo:
+        return self._model_infos[self._current_model_name]
+
+    def model_info(self, model_name: str) -> ModelInfo:
+        return self._model_infos[model_name]
 
     def get_model(self, model_name: str | None) -> tuple[YOLO, str]:
         selected_name = model_name or self._current_model_name

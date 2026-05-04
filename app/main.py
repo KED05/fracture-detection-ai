@@ -18,10 +18,12 @@ print(f"Server ready. Loaded model: {model_registry.current_model_path()}")
 
 @app.get("/health")
 async def health():
+    model_info = model_registry.current_model_info()
     return {
         "status": "ok",
-        "current_model": model_registry.current_model_name(),
-        "model_path": str(model_registry.current_model_path()),
+        "current_model": model_info.name,
+        "model_path": str(model_info.path),
+        "model_fingerprint": model_info.fingerprint,
     }
 
 
@@ -33,6 +35,7 @@ async def get_models():
             {
                 "name": model_info.name,
                 "size_mb": model_info.size_mb,
+                "fingerprint": model_info.fingerprint,
             }
             for model_info in model_registry.list_models()
         ],
@@ -52,6 +55,7 @@ async def predict_fracture(
 ):
     conf = float(max(min(conf, 0.99), 0.01))
     selected_model, resolved_model_name = model_registry.get_model(model_name)
+    resolved_model_info = model_registry.model_info(resolved_model_name)
 
     results_list = []
     total_detections = 0
@@ -82,11 +86,13 @@ async def predict_fracture(
             conf_list = boxes.conf.tolist()
             cls_list = boxes.cls.tolist()
             for xyxy, conf_value, cls in zip(xyxy_list, conf_list, cls_list):
+                class_id = int(cls)
                 confidences.append(float(conf_value))
                 detections.append({
                     "xyxy": [float(x) for x in xyxy],
                     "conf": float(conf_value),
-                    "class": int(cls),
+                    "class": class_id,
+                    "class_name": selected_model.names.get(class_id, str(class_id)),
                 })
 
         best_conf = max(confidences) if confidences else 0.0
@@ -111,6 +117,7 @@ async def predict_fracture(
         "timestamp": datetime.now().isoformat(),
         "threshold": conf,
         "model_name": resolved_model_name,
+        "model_fingerprint": resolved_model_info.fingerprint,
         "total_files": len(files),
         "total_detections": total_detections,
         "results": results_list,
@@ -124,6 +131,7 @@ async def predict_fracture(
         "json_data": json_data,
         "summary": {
             "model_name": resolved_model_name,
+            "model_fingerprint": resolved_model_info.fingerprint,
             "total_files": len(files),
             "total_detections": total_detections,
             "threshold": conf,
